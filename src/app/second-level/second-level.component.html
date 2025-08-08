@@ -1,0 +1,27 @@
+<!-- <p>second-level works!</p> -->
+
+<!-- 1)ngStyle -->
+
+<!-- <div style="background-color: palevioletred;">Swapna Narupalle</div> //normal method -->
+ <div [ngStyle]=
+ " {'background-color':divColor,
+     'font-size': divFontSize,}"
+    (mouseover) = "changeColor()"
+    (mouseout) = "resetColor()"
+    (click) = "otherColor()">{{empName}}</div>
+
+
+    <!-- 2)ngClass -->
+
+    <!-- <div [ngClass] = "'para1'">KSRM College of Engineering</div> -->
+
+    <!-- <div [ngClass] = "'para2'">KSRM College of Engineering</div> -->
+
+    <!-- <div [ngClass] = "isStatus ==true? 'para1' : 'para2'">
+        KSRM College of Engineering</div> -->
+
+    <button [ngStyle] = "{'background-color':divColor1}" (click) = "changePara()">ClickMe</button>  
+    <div [ngClass] = "isStatus ==true? 'para1' : 'para2'">
+        KSRM College of Engineering</div>
+    
+    {{isStatus}}
