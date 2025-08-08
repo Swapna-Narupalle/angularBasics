@@ -12,9 +12,72 @@
 <input [value] = "StudentCourse">
 
 <input type = "text" disabled="true">
+<input type = "checkbox">
 <input [type] = "inputType" >
 <input [type] = "inputType" disabled = "isDisabled">
 
 <!-- event | task | action ---------() -->
-<!-- //<button (click)="btnClick()"  (mouseover)="btnMouseOver()" >ClickMe</button> -->
-<button (click) = "btnClick()" (mouseover)="btnMouseOver" >ClickMe </button>
+<!-- <button (click) = "btnClick()" (mouseover)="btnMouseOver()" >ClickMe </button> -->
+
+<button (click)="btnClick()" (mouseover)="btnMouseOver($event)">ClickMe</button>
+
+
+
+ <!-- $event -->
+<br>
+
+<br>
+
+<!-- <input type="text"
+  (keypress) = "captureData($event)"
+  placeholder="Event Data Binding"> -->
+
+  <!-- <input type="text"
+   (keypress)="captureData($event)"
+   placeholder="Event Data Binding"> -->
+
+   <input type="text"
+   (keyup)="captureData($event, 'Hellow World')"
+   placeholder="Event Data Binding--1">
+
+   <!-- I want to apply property databinding and event data binding 
+       together to the single html elmement -->
+    <br>
+    <br>
+
+   <input
+   type="text"
+   (keyup)="captureData($event, 'Hellow World')"
+   [placeholder]="testvalue">
+
+   <!-- ngmodel -->
+    <br>
+    <br>
+    <!-- <input type="text" [value] = "sName">
+     <input type="checkbox" [checked]="isChecked">
+    <select (change)="  drpChange()">
+        <option [selected]="selectedValue == 1" value="1">Madhu</option>
+        <option [selected]="selectedValue == 2" value="2">Mouni</option>
+        <option [selected]="selectedValue == 3" value="3">Swapna</option>
+        <option [selected]="selectedValue == 4" value="4">Divya</option>
+    </select> -->
+
+    <!-- it is complex to overcome this we can use ngmodelchange -->
+    <!-- From angular any kind of feature which can handle any kind of event is "ngmodel" and "ngmodelchange" -->
+     <!-- For this we can create FormsModule in app.module in imports-->
+     <input type="text" 
+      [ngModel] = "sName"
+      (ngModelChange) = "modelChange($event)"> 
+
+     <input type="checkbox"
+      [ngModel] ="isChecked"
+      (ngModelChange) = "modelChange($event)">
+
+    <select (change)="  drpChange()"
+            [ngModel]= "selectedValue"
+            (ngModelChange) = "modelChange($event)">
+        <option value="1">Madhu</option>
+        <option value="2">Mouni</option>
+        <option value="3">Swapna</option>
+        <option value="4">Divya</option>
+    </select>
