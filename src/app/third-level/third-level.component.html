@@ -1,0 +1,158 @@
+<!-- <p>third-level works!</p> -->
+
+
+<!-- structural directive: influence the dom that's the called structure -->
+<!-- 1)ngif -->
+<!-- <p *ngIf="false">Misard Software Solutions</p> 
+<p *ngIf="true">Misard Software Solutions</p>
+
+<p>{{voterEligibility}}</p>
+<input type="checkbox" [(ngModel)]="voterEligibility">
+<p *ngIf="voterEligibility">Person is eligible to vote</p> -->
+
+
+
+<!-- 2)Local ref -->
+<!-- <p #question>Are u eligible to vote?</p> -->
+<!-- method calling -->
+<!-- <button (click)="eventClick(question)">Click Me</button>
+<span>{{answer}}</span> -->
+
+
+
+<!-- 3)ng template element and 4)ngif and else -->
+<!-- <ng-template>
+    <p *ngIf="false">Misard Software Solutions</p> 
+</ng-template> -->
+
+<!-- use case of ng-template -->
+<p>{{voterEligibility}}</p>
+<input type="checkbox" [(ngModel)]="voterEligibility">
+<p *ngIf="voterEligibility; else feedback">Person is eligible to vote</p>
+
+<ng-template #feedback>
+  <p>
+    Hey! You dont have permission to see the voterEligibility...
+  </p>
+</ng-template>
+
+
+
+<!-- 5)ngfor: To handle list of data-->
+<!-- by using html  -->
+<!-- <ul>
+    <li>Swapna wrote her homework neatly.</li>
+    <li>Swapna’s friends copied her homework.</li>
+    <li>The sir will be fired for not supervising properly.</li>
+ </ul> -->
+
+<!-- by using angular using ngfor -->
+<ul>
+  <li *ngFor="let item of data; let indexval =index">
+    <!-- {{item}} -->
+    {{indexval}}: <input type="text" [value]="item" />
+  </li>
+</ul>
+
+
+<!-- <input type="text" [(ngModel)]="setValue"/>
+<button (click)="decideArea()">Click Me</button>
+<select [(ngModel)]="areaDefaultValue">
+    <option *ngFor="let item1 of data1; let ind=index" [value]="ind">{{item1}}</option>
+</select>
+
+
+<input type="text" [(ngModel)]="areaDefaultValue"/>
+<select [(ngModel)]="areaDefaultValue">
+    <option *ngFor="let item1 of data1; let ind=index" [value]="ind">{{item1}}</option>
+</select>
+
+
+<input type="text" [(ngModel)]="areaDefaultValue"/>
+{{areaDefaultValue}}
+<select [(ngModel)]="areaDefaultValue">
+    <option *ngFor="let item1 of data1; let ind=index" [value]="ind">{{item1}}</option>
+</select> -->
+
+<!-- //by using array of objects -->
+<!-- <ul>
+    <li *ngFor="let item of data2">
+        {{item.empID}}-{{item.empName}}
+        
+    </li>
+  </ul> -->
+
+
+<!-- <select [(ngModel)]="defaultValue">
+    <option *ngFor="let item of data2" [value]="item.empID">
+      {{item.empName}}
+    </option>
+  </select> -->
+
+
+<!-- table -->
+<table>
+  <thead>
+    <tr>
+      <th *ngFor="let header of columnNames">{{header}}</th>
+    </tr>
+    <!-- <tr>
+            <th>empID </th>
+            <th>empName </th>
+          </tr> -->
+  </thead>
+  <tbody>
+    <tr *ngFor="let row of data2">
+      <td>{{row.empID}}</td>
+      <td>{{row.empName}}</td>
+    </tr>
+    <!-- <tr>
+            <td>481</td>
+            <td>Swapna</td>
+          </tr>
+          <tr>
+            <td>482</td>
+            <td>Divya</td>
+          </tr>
+          <tr>
+            <td>483</td>
+            <td>Mouni</td>
+          </tr> -->
+  </tbody>
+</table>
+
+
+
+<!-- 6)ngSwitch and ngSwitchCase -->
+
+<!-- <div>
+  <p id="1">The sun was shining brightly over the school playground.</p>
+
+  <p id="2">Swapna read her favorite storybook under the old banyan tree.</p>
+
+  <p id="3">The teacher praised the students for their excellent project work.</p>
+
+  <p id="4">Birds chirped happily as the children played.</p>
+</div> -->
+
+<p>please enter 1, 2, 3 student ids only
+  because we are having 3 student ids only...
+</p>
+<input type="text" [(ngModel)]= "defaultValue1"/>
+<button (click)="studentevent()">Click Me</button>
+<div [ngSwitch]="selectedValue">
+  <p *ngSwitchCase="1">Rahul scored 95 marks in mathematics, securing the highest in the class.</p>
+
+  <p *ngSwitchCase="2">Swapna improved her science marks by 10 points compared to last term.</p>
+
+  <p *ngSwitchCase="3">Divya was thrilled to receive full marks in her English essay.</p>
+
+  <p *ngSwitchDefault="4">unable to find student information..</p>
+</div>
+
+
+
+
+
+
+
