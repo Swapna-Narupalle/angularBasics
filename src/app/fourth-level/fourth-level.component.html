@@ -1,0 +1,41 @@
+<!-- <p>fourth-level works!</p> -->
+
+<!-- 1)viewChild: Gives the element of view reference in the typeScript file with the help of reference name. -->
+
+<input type="text" placeholder="student Name" #studentName/>
+<p #percentage>student percentage</p>
+<button (click)="btnClick()">Click Me</button>
+
+<!-- 2)ContentChild: Gives the Element of content referencein the TypeScript file with the help of reference name-->
+<!-- <ng-content></ng-content> -->
+<ng-content select = "[Password]"></ng-content>
+
+
+<!-- ng-container and TemplateRef -->
+<!-- 3)ng-container:Its like structural directive deploy the templates based on the condition -->
+<!-- div: Dom is created -->
+<div *ngFor="let number of numbers"
+      style="background-color:palevioletred;">
+      {{number}}
+</div>
+<!-- ng-container: No dom is created -->
+<ng-container *ngFor="let number of numbers"
+               style="background-color:aquamarine;">
+               {{number}}
+</ng-container>
+
+<!-- <button (click)="btnClick1()">
+    Click Me
+</button> -->
+
+<!-- TemplateRef: Which gives the reference of the Template in the .ts file -->
+<ng-container #container ></ng-container>
+<ng-template #SampleText let-principal="PrincipalName">
+    <!-- <span>Hello World.......</span> -->
+     <input type="text" 
+     placeholder="principalname" [value]="principal"/>
+ </ng-template>
+
+ <button (click)="btnClick1()">
+    Click Me
+</button>
